@@ -1,0 +1,44 @@
+/* CAP 1.8.1 — Sealed Chat (thin UI) in the 1.6.0 redesign palette.
+   Dark only: gold = action, cyan = safety/social. Every control is >= 44x44 CSS px.
+   Safe areas via the page's --sat/--sab. No animations here (nothing to gate behind reduced-motion). */
+#csRoot .cs-badge, #csInbox .cs-badge { display:inline-flex; align-items:center; font-size:.66rem; font-weight:900; letter-spacing:.06em; padding:3px 9px; border-radius:99px; background:rgba(57,213,232,.12); color:var(--cyan,#39D5E8); border:1px solid var(--cyan,#39D5E8); vertical-align:middle; }
+#csRoot .cs-badge.mock { background:rgba(201,162,39,.14); color:var(--gold-hi,#E6C45A); border-color:var(--gold,#C9A227); }
+#csRoot .cs-badge.off { background:rgba(229,72,77,.14); color:#ff9a9d; border-color:#e5484d; }
+#csRoot .cs-code { font-family:ui-monospace,Menlo,monospace; font-size:1.05rem; font-weight:800; color:var(--ink,#F2EAD2); letter-spacing:.04em; user-select:all; -webkit-user-select:all; flex:1; min-width:0; overflow-wrap:anywhere; }
+#csStatus { margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(229,72,77,.1); border:1px solid #e5484d; color:#ffb4b6; font-size:.86rem; line-height:1.45; }
+#csRoot input[type=text], #csRoot input[type=password], #csRoot select { flex:1; min-width:0; min-height:44px; background:#0c0c10; color:var(--ink,#F2EAD2); border:1px solid var(--line,#2C2C35); border-radius:12px; padding:0 12px; font-size:16px; /* 16px stops iOS zoom */ }
+#csRoot select { max-width:100%; }
+#csRoot .cs-row { display:flex; align-items:center; gap:8px; min-height:56px; padding:6px 4px; border-bottom:1px solid var(--line,#2C2C35); cursor:pointer; }
+#csRoot .cs-row .nm { flex:1; min-width:0; text-align:left; color:var(--ink,#F2EAD2); font-weight:700; }
+#csRoot .cs-row .nm small { display:block; color:var(--dim,#B9B3A0); font-family:ui-monospace,Menlo,monospace; font-size:.7rem; font-weight:400; overflow-wrap:anywhere; }
+#csRoot .cs-unread { display:inline-flex; align-items:center; justify-content:center; background:var(--gold,#C9A227); color:#1a1300; border-radius:99px; min-width:24px; height:24px; font-size:.74rem; font-weight:900; padding:0 7px; }
+#csRoot .cs-ghost { background:var(--panel2,#1B1B22); color:var(--ink,#F2EAD2); border:1px solid var(--line,#2C2C35); border-radius:12px; padding:0 14px; min-height:44px; min-width:44px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+#csRoot .cs-danger { background:rgba(229,72,77,.12); color:#ffb4b6; border:1px solid #e5484d; border-radius:12px; padding:0 14px; min-height:44px; min-width:44px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; }
+#csRoot .pa-head { color:var(--gold,#C9A227); }
+#csRoot .fineprint { color:var(--dim,#B9B3A0); }
+#csRoot details > summary, #capLegacyChat > summary { display:flex; align-items:center; min-height:44px; cursor:pointer; color:var(--dim,#B9B3A0); font-size:.82rem; padding:4px 2px; }
+#csRoot details > summary:focus-visible, #capLegacyChat > summary:focus-visible { outline:3px solid var(--cyan,#39D5E8); outline-offset:2px; }
+#csThread .chatlist { max-height:46vh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+#csThread .msgwho { color:var(--dim,#B9B3A0); font-size:.68rem; }
+#csThread #csWarn { color:#ffb4b6; min-height:44px; display:none; align-items:center; }
+#csThread .cs-photo-btn { display:inline-flex; align-items:center; min-height:44px; background:rgba(201,162,39,.14); border:1px solid var(--gold,#C9A227); color:var(--gold-hi,#E6C45A); border-radius:12px; padding:0 14px; font-weight:800; }
+#csThread .cs-sub { display:block; color:var(--cyan,#39D5E8); font-size:.68rem; margin-top:3px; }
+#csThread .cs-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; background:none; border:none; color:var(--dim,#B9B3A0); text-decoration:underline; font-size:.74rem; padding:0 8px; }
+#csViewer { position:fixed; inset:0; z-index:80; background:#000; display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:calc(var(--sat,12px) + 8px) calc(16px + var(--sar,0px)) calc(var(--sab,14px) + 8px) calc(16px + var(--sal,0px)); -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+#csViewer img { max-width:100%; max-height:70vh; border-radius:14px; pointer-events:none; -webkit-user-drag:none; border:1px solid var(--line,#2C2C35); }
+#csViewer .msgwho { color:var(--dim,#B9B3A0); font-size:.8rem; text-align:center; }
+#csViewer .cs-count { display:flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:50%; border:3px solid var(--cyan,#39D5E8); color:var(--cyan,#39D5E8); font-weight:900; font-size:1.4rem; }
+#csModal { position:fixed; inset:0; z-index:85; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; padding:calc(var(--sat,12px) + 6px) 18px calc(var(--sab,14px) + 6px); }
+#csModal .card { background:var(--panel,#141419); border:1px solid var(--gold,#C9A227); border-radius:16px; padding:18px; max-width:420px; width:100%; color:var(--ink,#F2EAD2); max-height:100%; overflow-y:auto; }
+#csModal .sn { font-family:ui-monospace,Menlo,monospace; font-size:1.05rem; line-height:1.8; letter-spacing:.06em; color:var(--ink,#F2EAD2); text-align:center; margin:12px 0; overflow-wrap:anywhere; }
+#csModal .fineprint { color:var(--dim,#B9B3A0); }
+#capLegacyChat { margin-top:12px; }
+#capLegacyChat > summary { font-weight:700; }
+/* Inbox: sealed photos + texts */
+#csInbox .cs-inrow .meta { min-width:0; }
+#csInbox .cs-inrow .from { overflow-wrap:anywhere; }
+#csInbox h2 .cs-badge { margin-left:4px; }
+/* Send sheet: sealed rows, notes, errors */
+.rrow:disabled { opacity:.55; cursor:not-allowed; }
+.ssnote { border:1px dashed var(--line,#2C2C35); border-radius:12px; margin:8px 6px; }
+.sserr { border:1px solid #e5484d; background:rgba(229,72,77,.1); color:#ffb4b6; border-radius:12px; margin:8px 6px; }
