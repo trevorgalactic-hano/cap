@@ -1,0 +1,20 @@
+{
+  "name": "CAP — Private Photo Sharing",
+  "short_name": "CAP",
+  "description": "CAP: private photo sharing for families — parent-approved friends for under-18 heroes, and CAP.SI's Cover on every photo before it travels. GALA♾️ Galactic Media Company.",
+  "id": "/cap-app",
+  "start_url": "/cap-app",
+  "scope": "/cap-app",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/cap-logo-app.png",
+      "sizes": "1600x1600",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
